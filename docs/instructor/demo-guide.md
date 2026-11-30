@@ -19,8 +19,9 @@ cd ~/ls1-payments-lab && git switch main && git pull && npm install && npm run d
 git branch -r --list 'origin/demo/*'    # demo/0-start … demo/5-merged, demo/main-after
 ```
 `git switch demo/1-context` (and the others) creates each local branch from `origin` the first time.
-- Start `claude-or` once to warm it up. `/status` must show the base URL `https://openrouter.ai/api`.
-- Fallback if OpenRouter hits its usage limit: Bedrock on your own laptop with `claude-lab` ([../setup/aws-lab.md](../setup/aws-lab.md), Step 2).
+- Start `claude-or` once to warm it up. `/status` must show the base URL `https://openrouter.ai/api` and a **Sonnet** model. If it says `Model blocked by guardrail`, pin Sonnet ([lab-setup-notes.md](lab-setup-notes.md), step 5).
+- Fallback if OpenRouter hits its usage limit: switch to Bedrock, already set up in the VM for the AWS segment below. Start it with `(unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN ANTHROPIC_API_KEY; claude-lab)`.
+- Start the **AWS lab** in the portal too, if you'll show the AWS segment (it stops after 8 hours).
 - **Close the lab's Access Details page** before you share your screen.
 - Make the terminal font big. Clear the scrollback.
 
@@ -127,6 +128,20 @@ git switch -c refactor/calculate-fee   # optional, to match the learners' branch
 Do LAB.md part 1 (context file) and part 2 (brief and delegate) live, at learner pace. Stop at "Don't merge yet".
 Reference answer: the `solution` branch (`git log --oneline --graph solution -10`). Don't show it before the evidence check.
 Fallback for learners: `lab/sample-ai-refactor`. On it, `npm run reconcile` shows `1995 / 2000`, with TXN-00003 (5800, expected 15, got 14), 41000, 41400, 87800 and 797400.
+
+## Alternative: the AWS lab with Amazon Bedrock (3 min, after the slide 23 setup check)
+The class uses OpenRouter. This segment shows the AWS lab as the other way to reach Claude. Set it up once before class ([lab-setup-notes.md](lab-setup-notes.md#option-b-the-aws-lab-showcase-only)), then in the VM:
+```bash
+claude-or       # then /status → base URL https://openrouter.ai/api; /exit
+(unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN ANTHROPIC_API_KEY; claude-lab)   # then /status → Amazon Bedrock, us-east-1, Sonnet
+```
+**Point at:**
+- **Two commands, one tool.** `claude-or` and `claude-lab` both start Claude Code; each keeps its own settings folder. On this lab image, `claude-lab` must start without the OpenRouter variables the lab sets, hence the `unset`.
+- **The AWS lab page**, with Access Details **closed**. It has about **$10** of budget, stops after **8 hours**, and **Get Usage** lags 24–48 hours.
+- **The model.** On Bedrock the default is Opus, so we pin **Sonnet** to protect the budget.
+
+Then ask `claude-lab` the same one-line question you asked `claude-or`.
+**Say:** *"Same method, same commands, same evidence trail. Only the provider behind Claude changes. Your instructor names the option, and the guides cover both."*
 
 ## Reset after class
 ```bash
