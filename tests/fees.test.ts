@@ -27,4 +27,26 @@ describe('calculateFee', () => {
   it('rejects a negative amount', () => {
     expect(() => calculateFee(-100, 'GROWTH')).toThrow(FeeError);
   });
+
+  // Added in review (T-001): the risky cases the original tests missed.
+  it.each([
+    [5_800, 15],
+    [41_000, 103],
+    [87_800, 220],
+  ])('ENTERPRISE half-paisa: %i → %i paise (x.5 rounds up)', (amount, expected) => {
+    expect(calculateFee(amount, 'ENTERPRISE')).toBe(expected);
+  });
+  it.each([
+    [10_327, 300],
+    [10_328, 300],
+    [10_363, 301],
+  ])('STARTER minimum-fee boundary: %i → %i paise', (amount, expected) => {
+    expect(calculateFee(amount, 'STARTER')).toBe(expected);
+  });
+  it.each(['STARTER', 'GROWTH', 'ENTERPRISE'] as const)('%s: zero amount → zero fee', (tier) => {
+    expect(calculateFee(0, tier)).toBe(0);
+  });
+  it.each([100.5, Number.NaN, Number.POSITIVE_INFINITY])('rejects invalid amount %s', (amount) => {
+    expect(() => calculateFee(amount, 'ENTERPRISE')).toThrow(FeeError);
+  });
 });

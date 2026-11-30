@@ -5,19 +5,20 @@ export type { Tier } from './FeeError.js';
 export { FeeError } from './FeeError.js';
 
 interface TierPricing {
-  /** Percentage rate as a decimal, e.g. 0.029 for 2.9%. */
-  rate: number;
+  /** Rate in basis points: 290 bps = 2.9%. */
+  bps: number;
   /** Minimum fee in paise (0 means no minimum). */
   minimumFeePaise: number;
 }
 
 const PRICING: Record<Tier, TierPricing> = {
-  STARTER: { rate: 0.029, minimumFeePaise: 300 },
-  GROWTH: { rate: 0.0175, minimumFeePaise: 0 },
-  ENTERPRISE: { rate: 0.0025, minimumFeePaise: 0 },
+  STARTER: { bps: 290, minimumFeePaise: 300 },
+  GROWTH: { bps: 175, minimumFeePaise: 0 },
+  ENTERPRISE: { bps: 25, minimumFeePaise: 0 },
 };
 
-const PAISE_PER_RUPEE = 100;
+const BPS_DENOMINATOR = 10_000;
+const HALF_UP = BPS_DENOMINATOR / 2;
 
 function assertValidAmount(amountPaise: number): void {
   if (!Number.isFinite(amountPaise) || !Number.isInteger(amountPaise) || amountPaise < 0) {
@@ -27,15 +28,15 @@ function assertValidAmount(amountPaise: number): void {
 
 /**
  * Returns the fee in paise for the given amount and tier.
- * Rounds to the nearest paisa and applies the tier's minimum fee.
+ * Integer arithmetic only: rounds half-up to the nearest paisa (5800 at 25 bps → 14.5 → 15),
+ * then applies the tier's minimum fee. Zero is always free.
  */
 export function calculateFee(amountPaise: number, tier: Tier): number {
   assertValidAmount(amountPaise);
   if (amountPaise === 0) return 0;
 
-  const { rate, minimumFeePaise } = PRICING[tier];
-  const amountRupees = amountPaise / PAISE_PER_RUPEE;
-  const feePaise = Math.round(amountRupees * rate * PAISE_PER_RUPEE);
+  const { bps, minimumFeePaise } = PRICING[tier];
+  const feePaise = Math.floor((amountPaise * bps + HALF_UP) / BPS_DENOMINATOR);
 
   return Math.max(feePaise, minimumFeePaise);
 }
