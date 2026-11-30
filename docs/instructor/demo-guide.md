@@ -56,6 +56,8 @@ git diff demo/2-brief -- src/fx
 ```
 **Point at:** the diff is tidy, has good names and a doc comment… and does `amountPaise / 100 … * 0.015 … Math.round`.
 **Say:** *"It looks like a better version of the code. That's exactly why we verify it rather than admire it."*
+**Then point at** the Money rules in `CLAUDE.md` from Move 1: *"Never decimal rates such as `0.015`."* The assistant broke a rule we wrote down.
+**Say:** *"Context lowers the odds of a mistake. It doesn't remove them. Verification catches the rest."*
 
 ### Move 4: Verify (4 min)
 ```bash
