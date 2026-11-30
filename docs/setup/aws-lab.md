@@ -1,3 +1,5 @@
+Not used in this class (Bedrock unavailable). Kept for reference.
+
 # Lab Guide — AWS account with Claude (Nuvepro)
 
 ## What this lab is
