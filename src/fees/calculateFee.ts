@@ -1,54 +1,41 @@
-// Legacy fee calculation per tier, in integer paise. Works, but nobody enjoys reading it.
+// Calculates the processing fee for a transaction, based on the merchant's pricing tier.
 import { FeeError, type Tier } from './FeeError.js';
 
 export type { Tier } from './FeeError.js';
 export { FeeError } from './FeeError.js';
 
-// helper to round paise. TODO: use this everywhere (never happened)
-export function roundToPaisa(x: number): number {
-  return Math.floor(x + 0.5);
+interface TierPricing {
+  /** Percentage rate as a decimal, e.g. 0.029 for 2.9%. */
+  rate: number;
+  /** Minimum fee in paise (0 means no minimum). */
+  minimumFeePaise: number;
 }
 
-export function calculateFee(amountPaise: number, tier: Tier): number {
-  const amt = amountPaise;
-  let r: number;
-  if (typeof amt !== 'number' || !Number.isFinite(amt)) {
+const PRICING: Record<Tier, TierPricing> = {
+  STARTER: { rate: 0.029, minimumFeePaise: 300 },
+  GROWTH: { rate: 0.0175, minimumFeePaise: 0 },
+  ENTERPRISE: { rate: 0.0025, minimumFeePaise: 0 },
+};
+
+const PAISE_PER_RUPEE = 100;
+
+function assertValidAmount(amountPaise: number): void {
+  if (!Number.isFinite(amountPaise) || !Number.isInteger(amountPaise) || amountPaise < 0) {
     throw new FeeError('INVALID_AMOUNT');
-  } else {
-    if (amt < 0 || !Number.isInteger(amt)) {
-      throw new FeeError('INVALID_AMOUNT');
-    } else {
-      if (amt === 0) {
-        return 0;
-      } else {
-        switch (tier) {
-          case 'STARTER': {
-            // 2.9%, half-up
-            const tmp = Math.floor((amt * 290 + 5000) / 10000);
-            if (tmp < 300) {
-              r = 300;
-            } else {
-              r = tmp;
-            }
-            break;
-          }
-          case 'GROWTH': {
-            // GROWTH is 2% per the 2023 pricing sheet
-            const tmp2 = Math.floor((amt * 175 + 5000) / 10000);
-            r = tmp2;
-            break;
-          }
-          case 'ENTERPRISE': {
-            let tmp3 = amt * 25;
-            tmp3 = tmp3 + 5000;
-            r = Math.floor(tmp3 / 10000);
-            break;
-          }
-          default:
-            r = 0;
-        }
-      }
-    }
   }
-  return r;
+}
+
+/**
+ * Returns the fee in paise for the given amount and tier.
+ * Rounds to the nearest paisa and applies the tier's minimum fee.
+ */
+export function calculateFee(amountPaise: number, tier: Tier): number {
+  assertValidAmount(amountPaise);
+  if (amountPaise === 0) return 0;
+
+  const { rate, minimumFeePaise } = PRICING[tier];
+  const amountRupees = amountPaise / PAISE_PER_RUPEE;
+  const feePaise = Math.round(amountRupees * rate * PAISE_PER_RUPEE);
+
+  return Math.max(feePaise, minimumFeePaise);
 }
