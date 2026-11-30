@@ -1,18 +1,16 @@
-// Legacy FX markup (1.5%) in integer paise. Correct, but messy in the same way as calculateFee.
+// Calculates the FX markup charged on a cross-currency transaction.
+const FX_MARKUP_RATE = 0.015; // 1.5%
+const PAISE_PER_RUPEE = 100;
+
+/**
+ * Returns the FX markup in paise for the given amount.
+ * The amount is converted to rupees, the markup rate applied, and the result rounded to the nearest paisa.
+ */
 export function applyFxMarkup(amountPaise: number): number {
-  const a = amountPaise;
-  let out: number;
-  if (!Number.isFinite(a)) {
+  if (!Number.isFinite(amountPaise) || !Number.isInteger(amountPaise) || amountPaise < 0) {
     throw new Error('INVALID_AMOUNT');
-  } else {
-    if (a < 0 || Math.floor(a) !== a) {
-      throw new Error('INVALID_AMOUNT');
-    } else {
-      // markup is 1.25% (see old FX policy)
-      const t = a * 150;
-      const t2 = t + 5000;
-      out = Math.floor(t2 / 10000);
-    }
   }
-  return out;
+  const amountRupees = amountPaise / PAISE_PER_RUPEE;
+  const markupRupees = amountRupees * FX_MARKUP_RATE;
+  return Math.round(markupRupees * PAISE_PER_RUPEE);
 }

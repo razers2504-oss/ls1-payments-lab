@@ -15,4 +15,7 @@ describe('applyFxMarkup', () => {
   it('zero → zero', () => {
     expect(applyFxMarkup(0)).toBe(0);
   });
+  it.each([-100, 100.5, Number.NaN, Number.POSITIVE_INFINITY])('rejects invalid amount %s', (amount) => {
+    expect(() => applyFxMarkup(amount)).toThrow('INVALID_AMOUNT');
+  });
 });
