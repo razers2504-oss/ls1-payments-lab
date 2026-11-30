@@ -14,21 +14,19 @@ No assistant at all? Follow [docs/setup/README.md#no-setup](docs/setup/README.md
 
 ## Setup check (5 min)
 Full steps: [docs/setup/README.md](docs/setup/README.md).
-- [ ] In the Ubuntu lab's terminal, **type** (no paste needed):
+- [ ] In the Ubuntu lab's web desktop, open a terminal and run:
   ```bash
-  git clone <repo-url-from-your-instructor> && cd ls1-payments-lab && bash scripts/bootstrap.sh
-  source ~/.bashrc
+  # web desktop: Applications → Terminal Emulator
+  git clone https://github.com/vaibhavvashishtha/ls1-payments-lab.git
+  cd ls1-payments-lab
+  git config --global user.name "Your Name"
+  git config --global user.email "you@example.com"
+  npm install
+  npm run pin-sonnet     # the lab key only allows Sonnet
+  npm run doctor         # ends with ALL GOOD
+  claude                 # then /status (base URL https://openrouter.ai/api, a Sonnet model), then /exit
   ```
-- [ ] Connect Claude with the option your instructor names ([docs/setup/ubuntu-lab.md](docs/setup/ubuntu-lab.md), Step 3), then check `/status`:
-  ```bash
-  claude-or         # Option A: OpenRouter
-  claude-lab        # Option B: Amazon Bedrock
-  ```
-- [ ] Run the doctor:
-  ```bash
-  npm run doctor
-  ```
-  Expected last line: `ALL GOOD — type READY in chat`
+  Expected: `npm run doctor` ends with `ALL GOOD — type READY in chat`, and `/status` shows the base URL `https://openrouter.ai/api` and a Sonnet model.
 - [ ] Type **READY** in the class chat.
 
 ---
@@ -41,16 +39,18 @@ Full steps: [docs/setup/README.md](docs/setup/README.md).
   Expected: `Switched to a new branch 'refactor/calculate-fee'`
 - [ ] **2. Start the assistant and create a context file.**
   ```bash
-  claude-or         # Option A (OpenRouter), or: claude-lab for Option B (Bedrock)
+  claude
   ```
   Then type `/init`. Claude writes a first `CLAUDE.md`.
   Copilot users: create `.github/copilot-instructions.md` yourself.
+> **Tip:** edit files with `nano <file>` (Ctrl+O, Enter to save · Ctrl+X to exit), or ask Claude to make the edit and read the result.
 - [ ] **3. Make the context file good,** using [docs/ls1/context-checklist.md](docs/ls1/context-checklist.md). It must cover:
   - **Money rules:** integer paise, round half-up.
   - **calculateFee:** the tiers and edge cases, taken from [docs/fees-spec.md](docs/fees-spec.md).
   - **Never rules,** including *"never change calculateFee's signature"* and *"src/fees must never import from src/ledger"*.
   - **Definition of done:** check, reconcile, boundaries, a decision log.
-- [ ] **4. Add guard rails:** create `.claude/settings.json` with deny rules (Copilot users can skip this step):
+- [ ] **4. Add guard rails:** create `.claude/settings.json` with deny rules (Copilot users can skip this step).
+  This is a new file inside the repo (`.claude/settings.json`), not your home `~/.claude/settings.json`. One `{ }` per file: don't paste it under another object.
   ```json
   {
     "permissions": {
