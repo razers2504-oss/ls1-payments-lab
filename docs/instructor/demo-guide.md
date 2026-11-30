@@ -116,7 +116,7 @@ git diff demo/2-brief demo/4-corrected -- docs/tasks/T-000-fx.md
 ---
 
 ## Guided lab code-along (slide 22; instructor drives, learners follow LAB.md)
-On **slide 23 (setup check)**, have everyone run LAB.md's *Setup check* (`npm install`, `npm run doctor`) and type READY in chat before you start coding. Send anyone stuck to `docs/setup/05-no-setup-fallback.md`.
+On **slide 23 (setup check)**, have everyone run LAB.md's *Setup check* (the one-line clone + `bootstrap.sh`, `source ~/.bashrc`, `claude-or` or `claude-lab`, `npm run doctor`) and type READY in chat before you start coding. Send anyone stuck to `docs/setup/README.md#no-setup`.
 ```bash
 git switch -C live-guided main
 git switch -c refactor/calculate-fee   # optional, to match the learners' branch name exactly
