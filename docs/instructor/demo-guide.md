@@ -1,0 +1,124 @@
+<!-- Instructor script: the 30-minute applyFxMarkup demo (slides 17–19), the guided code-along, and reset. -->
+# Instructor demo guide (30 min, slides 17–19)
+
+The demo uses **`applyFxMarkup`**, so learners still have `calculateFee` to do themselves.
+Every move has a prepared branch. Run things live on a throwaway branch. If the live result differs or runs long, say **"here's the run I recorded earlier"** and switch to the next prepared branch.
+
+## Before class (5 min)
+```bash
+cd ~/ls1-payments-lab && git switch main && npm install && npm run doctor
+git branch --list 'demo/*'    # demo/0-start … demo/5-merged, demo/main-after
+```
+- Start `claude-lab` (or `claude-or`) once to warm it up. Check `/status` shows the provider and Sonnet.
+- **Close the lab's Access Details page** before you share your screen.
+- Make the terminal font big. Clear the scrollback.
+
+---
+
+## Slide 17: intro, "A small refactor, a full evidence trail" (3 min)
+```bash
+git switch demo/0-start
+npm run check
+```
+**Point at:** `src/fx/applyFxMarkup.ts`, which has magic numbers, a stale comment ("1.25%") and nested ifs. Then point at the green check.
+**Say:** *"Priya's code is ugly but correct, and 40,000 transactions a day rely on that. Meera wants evidence, not just green."*
+
+## Slide 18: the six moves (22 min)
+
+### Move 1: Context (4 min)
+```bash
+git switch -C live-demo demo/0-start
+claude-lab        # then /init, and tighten CLAUDE.md live
+```
+Fallback: `git switch demo/1-context`
+**Point at:** in `CLAUDE.md`, the **Money rules** (integer paise, half-up), the **Never** rules (signature, `src/fees`/`src/fx` → `src/ledger`) and the **definition of done**. Then `.claude/settings.json`, which denies `git push` and reading `.env`.
+**Say:** *"The assistant only knows what we write down. The money rules go in writing before any code changes."*
+
+### Move 2: Brief (3 min)
+```bash
+git switch demo/2-brief
+cat docs/tasks/T-000-fx.md
+```
+**Point at:** every acceptance criterion names its check. **Don't mention** that the reconciliation criterion is missing. That's the reveal later.
+**Say:** *"If I can't name the check that proves a criterion, it isn't a criterion yet."*
+
+### Move 3: Delegate (5 min)
+Live (optional): on `live-demo` with the brief copied in, press Shift+Tab for plan mode and paste:
+```
+Read docs/tasks/T-000-fx.md and CLAUDE.md. Propose a plan to refactor applyFxMarkup
+with no change in behaviour. After each change, run npm run check.
+```
+Fallback / recorded run:
+```bash
+git switch demo/3-ai-refactor
+git show --stat HEAD
+git diff demo/2-brief -- src/fx
+```
+**Point at:** the diff is tidy, has good names and a doc comment… and does `amountPaise / 100 … * 0.015 … Math.round`.
+**Say:** *"It looks like a better version of the code. That's exactly why we verify it rather than admire it."*
+
+### Move 4: Verify (4 min)
+```bash
+npm run check        # green
+npm run reconcile    # red
+```
+Expected:
+```
+reconcile: 2000 / 2000 rows match
+fx: 472 / 500 rows match
+  first 10 of 28 mismatches:
+  txn amount tier expected got
+  FX-00001 8543500 FX 128153 128152
+  FX-00002 1100 FX 17 16
+  FX-00005 1500 FX 23 22
+  FX-00008 1900 FX 29 28
+  ...
+```
+**Point at:** `FX-00002 1100 … 17 16`. ₹11.00 × 1.5% = 16.5 paise, so half-up gives **17**. Float maths gives 16.4999… and rounds to **16**.
+**Say:** *"Every test is green, and it's still wrong by a paisa on 28 of 500 transactions. The tests only used round rupees."*
+
+### Move 5: Correct (3 min)
+```bash
+git switch demo/4-corrected
+git diff demo/3-ai-refactor
+npm run check && npm run reconcile
+```
+**Point at:** the new tests for ₹11.00, ₹15.00 and ₹19.00, the fix back to `Math.floor((amountPaise * 150 + 5000) / 10000)`, and the brief now lists *"every row of the FX reconciliation sample matches"*.
+**Say:** *"First a test that fails for the right reason, then the fix. And the brief now names the check that would have caught it."*
+
+### Move 6: Record & merge (3 min)
+```bash
+git switch demo/5-merged
+cat docs/decisions/DL-000-fx.md
+npm run merge-check
+git log --oneline --graph demo/main-after -8
+```
+**Point at:** **Residual risk** ("covered by the sample and new tests, not every possible amount"), **Approved by: Meera**, then `READY TO MERGE`, then the `--no-ff` merge commit on `demo/main-after`.
+**Say:** *"This is what Meera approves: a passing test and a logged decision. That's the evidence trail."*
+
+## Slide 19: the reveal (5 min)
+```bash
+git diff demo/2-brief demo/4-corrected -- docs/tasks/T-000-fx.md
+```
+**Point at:** the brief in Move 2 never asked for the reconciliation sample to match. The assistant met every criterion we wrote. The gap was in **our** brief.
+**Say:** *"The assistant did what we asked. Last year's six-week defect came from the same gap. Your lab is the same ticket on `calculateFee`. Find the gap before it finds you."*
+
+---
+
+## Guided lab code-along (instructor drives, learners follow LAB.md)
+```bash
+git switch -C live-guided main
+git switch -c refactor/calculate-fee   # optional, to match the learners' branch name exactly
+```
+Do LAB.md part 1 (context file) and part 2 (brief and delegate) live, at learner pace. Stop at "Don't merge yet".
+Reference answer: the `solution` branch (`git log --oneline --graph solution -10`). Don't show it before the evidence check.
+Fallback for learners: `lab/sample-ai-refactor`. On it, `npm run reconcile` shows `1995 / 2000`, with TXN-00003 (5800, expected 15, got 14), 41000, 41400, 87800 and 797400.
+
+## Reset after class
+```bash
+git switch main && git branch -D live-demo live-guided
+git branch -D refactor/calculate-fee 2>/dev/null; git status
+```
+
+## About the fixtures
+`fixtures/*.csv` are "finance's data". They were generated once from the **legacy** implementation with a seeded PRNG (mulberry32, seed 20261130) and committed. The generator is deliberately **not** in the repo. If an assistant suggests "regenerating the fixtures from the new code", that's the mistake to catch, because it would make reconcile agree with the bug.
