@@ -9,11 +9,18 @@
 
 ## Start here
 
-1. [docs/setup/README.md](docs/setup/README.md): start the Ubuntu lab, open a terminal, and **type** this one line:
+1. Start the **Ubuntu** lab, open **Web desktop**, then run (details: [docs/setup/README.md](docs/setup/README.md)):
    ```bash
-   git clone <repo-url-from-your-instructor> && cd ls1-payments-lab && bash scripts/bootstrap.sh
+   # web desktop: Applications → Terminal Emulator
+   git clone https://github.com/vaibhavvashishtha/ls1-payments-lab.git
+   cd ls1-payments-lab
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   npm install
+   npm run pin-sonnet     # the lab key only allows Sonnet
+   npm run doctor         # ends with ALL GOOD
+   claude                 # then /status (base URL https://openrouter.ai/api, a Sonnet model), then /exit
    ```
-   Then `source ~/.bashrc`, connect Claude (`claude-or` or `claude-lab`), and run `npm run doctor`.
 2. [LAB.md](LAB.md)
 
 No working assistant? Use [docs/setup/README.md#no-setup](docs/setup/README.md#no-setup).
@@ -25,3 +32,4 @@ No working assistant? Use [docs/setup/README.md#no-setup](docs/setup/README.md#n
 | `npm run boundaries` | proves `src/fees` and `src/fx` never import `src/ledger` |
 | `npm run merge-check` | all of the above + a filled-in decision log → `READY TO MERGE` |
 | `npm run doctor` | checks your lab machine |
+| `npm run pin-sonnet` | pins Claude Code to Sonnet (the lab key only allows Sonnet) |

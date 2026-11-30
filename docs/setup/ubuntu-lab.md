@@ -1,3 +1,5 @@
+This class uses Option A only (the lab's pre-connected OpenRouter). Skip Option B.
+
 # Lab Guide — Ubuntu with Claude Comp (Nuvepro)
 
 ## What this lab is
