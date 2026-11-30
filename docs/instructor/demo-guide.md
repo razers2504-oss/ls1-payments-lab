@@ -13,11 +13,14 @@ Every move has a prepared branch. Run things live on a throwaway branch. If the 
 | 23 | Setup check (inside the guided lab) |
 
 ## Before class (5 min)
+Run the demo **inside the Ubuntu lab VM** with `claude-or` (Option A, OpenRouter), so learners see the same screen they'll use. First-time VM setup: [lab-setup-notes.md](lab-setup-notes.md).
 ```bash
-cd ~/ls1-payments-lab && git switch main && npm install && npm run doctor
-git branch --list 'demo/*'    # demo/0-start … demo/5-merged, demo/main-after
+cd ~/ls1-payments-lab && git switch main && git pull && npm install && npm run doctor
+git branch -r --list 'origin/demo/*'    # demo/0-start … demo/5-merged, demo/main-after
 ```
-- Start `claude-lab` (or `claude-or`) once to warm it up. Check `/status` shows the provider and Sonnet.
+`git switch demo/1-context` (and the others) creates each local branch from `origin` the first time.
+- Start `claude-or` once to warm it up. `/status` must show the base URL `https://openrouter.ai/api`.
+- Fallback if OpenRouter hits its usage limit: Bedrock on your own laptop with `claude-lab` ([../setup/aws-lab.md](../setup/aws-lab.md), Step 2).
 - **Close the lab's Access Details page** before you share your screen.
 - Make the terminal font big. Clear the scrollback.
 
@@ -36,7 +39,7 @@ npm run check
 ### Move 1: Context (4 min)
 ```bash
 git switch -C live-demo demo/0-start
-claude-lab        # then /init, and tighten CLAUDE.md live
+claude-or         # then /init, and tighten CLAUDE.md live
 ```
 Fallback: `git switch demo/1-context`
 **Point at:** in `CLAUDE.md`, the **Money rules** (integer paise, half-up), the **Never** rules (signature, `src/fees`/`src/fx` → `src/ledger`) and the **definition of done**. Then `.claude/settings.json`, which denies `git push` and reading `.env`.
@@ -116,7 +119,7 @@ git diff demo/2-brief demo/4-corrected -- docs/tasks/T-000-fx.md
 ---
 
 ## Guided lab code-along (slide 22; instructor drives, learners follow LAB.md)
-On **slide 23 (setup check)**, have everyone run LAB.md's *Setup check* (the one-line clone + `bootstrap.sh`, `source ~/.bashrc`, `claude-or` or `claude-lab`, `npm run doctor`) and type READY in chat before you start coding. Send anyone stuck to `docs/setup/README.md#no-setup`.
+On **slide 23 (setup check)**, have everyone run LAB.md's *Setup check* (the one-line clone + `bootstrap.sh`, `source ~/.bashrc`, save the key for `claude-or`, `npm run doctor`) and type READY in chat before you start coding. Send anyone stuck to `docs/setup/README.md#no-setup`.
 ```bash
 git switch -C live-guided main
 git switch -c refactor/calculate-fee   # optional, to match the learners' branch name exactly
