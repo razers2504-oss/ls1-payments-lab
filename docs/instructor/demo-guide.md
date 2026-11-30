@@ -13,16 +13,15 @@ Every move has a prepared branch. Run things live on a throwaway branch. If the 
 | 23 | Setup check (inside the guided lab) |
 
 ## Before class (5 min)
-Run the demo **inside the Ubuntu lab VM** with `claude-or` (Option A, OpenRouter), so learners see the same screen they'll use. First-time VM setup: [lab-setup-notes.md](lab-setup-notes.md).
+Run the demo **inside the Ubuntu lab VM** with plain `claude` (the lab's pre-connected OpenRouter), so learners see the same screen they'll use. First-time VM setup: [lab-setup-notes.md](lab-setup-notes.md).
 ```bash
-cd ~/ls1-payments-lab && git switch main && git pull && npm install && npm run doctor
+cd ~/ls1-payments-lab && git switch main && git pull && npm install && npm run pin-sonnet && npm run doctor
 git branch -r --list 'origin/demo/*'    # demo/0-start … demo/5-merged, demo/main-after
 ```
 `git switch demo/1-context` (and the others) creates each local branch from `origin` the first time.
-- Start `claude-or` once to warm it up. `/status` must show the base URL `https://openrouter.ai/api` and a **Sonnet** model. If it says `Model blocked by guardrail`, pin Sonnet ([lab-setup-notes.md](lab-setup-notes.md), step 5).
-- Fallback if OpenRouter hits its usage limit: switch to Bedrock, already set up in the VM for the AWS segment below. Start it with `(unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN ANTHROPIC_API_KEY; claude-lab)`.
-- Start the **AWS lab** in the portal too, if you'll show the AWS segment (it stops after 8 hours).
-- **Close the lab's Access Details page** before you share your screen.
+- Start `claude` once to warm it up. `/status` must show the base URL `https://openrouter.ai/api` and a **Sonnet** model. If it says `Model blocked by guardrail`, run `npm run pin-sonnet` and restart `claude`.
+- **Fallback** if Claude fails or runs long: say *"here's the run I recorded earlier"* and switch to the next `demo/*` branch. Moves 3–6 need no Claude.
+- **Close every Access Details page** before you share your screen, including the AWS lab's page in the **VM's browser**: its `accessKey` shows behind the terminal.
 - Make the terminal font big. Clear the scrollback.
 
 ---
@@ -40,9 +39,16 @@ npm run check
 ### Move 1: Context (4 min)
 ```bash
 git switch -C live-demo demo/0-start
-claude-or         # then /init, and tighten CLAUDE.md live
+claude            # then /init, and tighten CLAUDE.md live
 ```
+> ⚠️ There's a **space** before `demo/0-start`. Typing `live-demo/0-start` (with a slash) creates a stray branch that then blocks `live-demo`. Fix: `git switch -f main && git branch -D live-demo/0-start`.
+
 Fallback: `git switch demo/1-context`
+
+**End of Move 1:** move the live `CLAUDE.md` out of the way before switching branches. Otherwise `git switch demo/2-brief` fails with *"untracked working tree files would be overwritten"*:
+```bash
+mv CLAUDE.md /tmp/CLAUDE-live.md      # or: git stash -u   (if /init also wrote .claude/)
+```
 **Point at:** in `CLAUDE.md`, the **Money rules** (integer paise, half-up), the **Never** rules (signature, `src/fees`/`src/fx` → `src/ledger`) and the **definition of done**. Then `.claude/settings.json`, which denies `git push` and reading `.env`.
 **Say:** *"The assistant only knows what we write down. The money rules go in writing before any code changes."*
 
@@ -55,7 +61,7 @@ cat docs/tasks/T-000-fx.md
 **Say:** *"If I can't name the check that proves a criterion, it isn't a criterion yet."*
 
 ### Move 3: Delegate (5 min)
-Live (optional): on `live-demo` with the brief copied in, press Shift+Tab for plan mode and paste:
+Live (optional): on `live-demo` with the brief copied in, press Shift+Tab for plan mode and paste. Note that `docs/tasks/T-000-fx.md` exists only from `demo/2-brief` onwards, so copy it in with `git show demo/2-brief:docs/tasks/T-000-fx.md > docs/tasks/T-000-fx.md`:
 ```
 Read docs/tasks/T-000-fx.md and CLAUDE.md. Propose a plan to refactor applyFxMarkup
 with no change in behaviour. After each change, run npm run check.
@@ -120,7 +126,7 @@ git diff demo/2-brief demo/4-corrected -- docs/tasks/T-000-fx.md
 ---
 
 ## Guided lab code-along (slide 22; instructor drives, learners follow LAB.md)
-On **slide 23 (setup check)**, have everyone run LAB.md's *Setup check* (the one-line clone + `bootstrap.sh`, `source ~/.bashrc`, save the key for `claude-or`, `npm run doctor`) and type READY in chat before you start coding. Send anyone stuck to `docs/setup/README.md#no-setup`.
+On **slide 23 (setup check)**, have everyone run LAB.md's *Setup check* (clone, `git config`, `npm install`, `npm run pin-sonnet`, `npm run doctor`, then `claude` → `/status`) and type READY in chat before you start coding. Send anyone stuck to `docs/setup/README.md#no-setup`.
 ```bash
 git switch -C live-guided main
 git switch -c refactor/calculate-fee   # optional, to match the learners' branch name exactly
@@ -128,20 +134,6 @@ git switch -c refactor/calculate-fee   # optional, to match the learners' branch
 Do LAB.md part 1 (context file) and part 2 (brief and delegate) live, at learner pace. Stop at "Don't merge yet".
 Reference answer: the `solution` branch (`git log --oneline --graph solution -10`). Don't show it before the evidence check.
 Fallback for learners: `lab/sample-ai-refactor`. On it, `npm run reconcile` shows `1995 / 2000`, with TXN-00003 (5800, expected 15, got 14), 41000, 41400, 87800 and 797400.
-
-## Alternative: the AWS lab with Amazon Bedrock (3 min, after the slide 23 setup check)
-The class uses OpenRouter. This segment shows the AWS lab as the other way to reach Claude. Set it up once before class ([lab-setup-notes.md](lab-setup-notes.md#option-b-the-aws-lab-showcase-only)), then in the VM:
-```bash
-claude-or       # then /status → base URL https://openrouter.ai/api; /exit
-(unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN ANTHROPIC_API_KEY; claude-lab)   # then /status → Amazon Bedrock, us-east-1, Sonnet
-```
-**Point at:**
-- **Two commands, one tool.** `claude-or` and `claude-lab` both start Claude Code; each keeps its own settings folder. On this lab image, `claude-lab` must start without the OpenRouter variables the lab sets, hence the `unset`.
-- **The AWS lab page**, with Access Details **closed**. It has about **$10** of budget, stops after **8 hours**, and **Get Usage** lags 24–48 hours.
-- **The model.** On Bedrock the default is Opus, so we pin **Sonnet** to protect the budget.
-
-Then ask `claude-lab` the same one-line question you asked `claude-or`.
-**Say:** *"Same method, same commands, same evidence trail. Only the provider behind Claude changes. Your instructor names the option, and the guides cover both."*
 
 ## Reset after class
 ```bash
