@@ -15,7 +15,8 @@
     "reconcile": "tsx scripts/reconcile.ts",
     "boundaries": "tsx scripts/boundaries.ts",
     "merge-check": "tsx scripts/merge-check.ts",
-    "doctor": "bash scripts/doctor.sh"
+    "doctor": "bash scripts/doctor.sh",
+    "pin-sonnet": "bash scripts/pin-sonnet.sh"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
