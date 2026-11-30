@@ -37,9 +37,10 @@ ALL GOOD — type READY in chat
 | `✓ node v22…` | Node is 22 or newer. The project needs it. |
 | `✓ npm`, `✓ git` | The basics work. |
 | `✓ claude …` | Claude Code is installed. Copilot users see `claude not found (Copilot users: skip)`, which is fine. |
-| `· X is set / not set` | Whether a provider setting exists **in this shell**. Values are never printed. `claude-lab` / `claude-or` set them only while Claude runs, so "not set" here is normal. |
+| `· X is set / not set` | Whether a provider setting exists **in this shell**. Values are never printed. The Bedrock wizard saves its settings in `~/.claude-upgrad/settings.json`, and `claude-or` sets them only while Claude runs, so "not set" here is normal. |
 | `✓ npm run check passes` | Tests, lint and typecheck are green. |
 | `✓ npm run reconcile` | All 2,000 fee rows and 500 FX rows from finance match the current code. |
+| `· Claude lab settings found …` | `claude-lab` has been set up with the Bedrock wizard (Option A). It shows only whether Bedrock is switched on, never keys. |
 | `ALL GOOD — type READY in chat` | You're done. Type **READY** in the class chat. |
 
 If doctor lists fixes, do them in order. Each one links to the guide that explains it.

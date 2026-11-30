@@ -57,6 +57,7 @@ No assistant at all? Follow [docs/setup/05-no-setup-fallback.md](docs/setup/05-n
   node -e "JSON.parse(require('fs').readFileSync('.claude/settings.json','utf8')); console.log('valid JSON')"
   ```
   Expected: `valid JSON`
+  Then, in Claude, type `/status`. It must load **without a Settings Error**. These are the rule forms from the Claude Code permissions docs: `Bash(git push *)` blocks `git push …`, and a `Read(...)` deny on `.env` files also blocks editing them.
 - [ ] **5. Commit.**
   ```bash
   git add CLAUDE.md .claude/settings.json      # Copilot: git add .github/copilot-instructions.md

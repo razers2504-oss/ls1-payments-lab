@@ -23,7 +23,7 @@ To restart: go back to the lab portal, press **Start**, wait for **Running**, th
 ```bash
 cd ~/ls1-payments-lab
 ```
-> After a restart, the AWS keys on the lab page may be **new**. If Claude stops working, redo step 2 of [03-connect-claude.md](03-connect-claude.md).
+> After a restart, the AWS keys on the lab page may be **new**. If Claude stops working, run `claude-lab`, type `/setup-bedrock` and paste the new keys (see [03-connect-claude.md](03-connect-claude.md)).
 
 ## ⚠️ Never show the Access Details page on screen
 The lab's **Access Details** page shows **live keys**. Don't share your screen while it is open, don't screenshot it, and don't paste keys into chat, files or Git. If a key is shown by accident, tell your instructor and restart the lab to get new keys.

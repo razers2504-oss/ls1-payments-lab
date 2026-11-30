@@ -1,8 +1,16 @@
-<!-- Instructor script: the 30-minute applyFxMarkup demo (slides 17–19), the guided code-along, and reset. -->
-# Instructor demo guide (30 min, slides 17–19)
+<!-- Instructor script: the 30-minute applyFxMarkup demo (slides 18–20), the guided code-along (slides 22–23), and reset. -->
+# Instructor demo guide (30 min, slides 18–20)
 
 The demo uses **`applyFxMarkup`**, so learners still have `calculateFee` to do themselves.
 Every move has a prepared branch. Run things live on a throwaway branch. If the live result differs or runs long, say **"here's the run I recorded earlier"** and switch to the next prepared branch.
+
+| Slide | Section below |
+|---|---|
+| 18 | Intro |
+| 19 | The six moves (Context, Brief, Delegate, Verify, Correct, Record & merge) |
+| 20 | The reveal |
+| 22 | Guided lab code-along |
+| 23 | Setup check (inside the guided lab) |
 
 ## Before class (5 min)
 ```bash
@@ -15,7 +23,7 @@ git branch --list 'demo/*'    # demo/0-start … demo/5-merged, demo/main-after
 
 ---
 
-## Slide 17: intro, "A small refactor, a full evidence trail" (3 min)
+## Slide 18: intro, "A small refactor, a full evidence trail" (3 min)
 ```bash
 git switch demo/0-start
 npm run check
@@ -23,7 +31,7 @@ npm run check
 **Point at:** `src/fx/applyFxMarkup.ts`, which has magic numbers, a stale comment ("1.25%") and nested ifs. Then point at the green check.
 **Say:** *"Priya's code is ugly but correct, and 40,000 transactions a day rely on that. Meera wants evidence, not just green."*
 
-## Slide 18: the six moves (22 min)
+## Slide 19: the six moves (22 min)
 
 ### Move 1: Context (4 min)
 ```bash
@@ -98,7 +106,7 @@ git log --oneline --graph demo/main-after -8
 **Point at:** **Residual risk** ("covered by the sample and new tests, not every possible amount"), **Approved by: Meera**, then `READY TO MERGE`, then the `--no-ff` merge commit on `demo/main-after`.
 **Say:** *"This is what Meera approves: a passing test and a logged decision. That's the evidence trail."*
 
-## Slide 19: the reveal (5 min)
+## Slide 20: the reveal (5 min)
 ```bash
 git diff demo/2-brief demo/4-corrected -- docs/tasks/T-000-fx.md
 ```
@@ -107,7 +115,8 @@ git diff demo/2-brief demo/4-corrected -- docs/tasks/T-000-fx.md
 
 ---
 
-## Guided lab code-along (instructor drives, learners follow LAB.md)
+## Guided lab code-along (slide 22; instructor drives, learners follow LAB.md)
+On **slide 23 (setup check)**, have everyone run LAB.md's *Setup check* (`npm install`, `npm run doctor`) and type READY in chat before you start coding. Send anyone stuck to `docs/setup/05-no-setup-fallback.md`.
 ```bash
 git switch -C live-guided main
 git switch -c refactor/calculate-fee   # optional, to match the learners' branch name exactly

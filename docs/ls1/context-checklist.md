@@ -12,7 +12,8 @@ Tick each box before you commit your context file. Copilot users: the same list 
   - Never change an expected value in a test or a fixture to make it pass.
 - [ ] **Definition of done** that includes `npm run reconcile` (all rows match) and a decision log in `docs/decisions/`.
 - [ ] **No vague rules** such as "write clean code" or "follow best practices". Every rule should be one you could check.
-- [ ] **Deny rules present and valid JSON** in `.claude/settings.json`: `git push` and reading `.env` files. Check the JSON with:
+- [ ] **Deny rules present** in `.claude/settings.json`: `Bash(git push *)`, `Read(./.env)` and `Read(./.env.*)`, and the file is **valid JSON**. Check the JSON with:
   ```bash
   node -e "JSON.parse(require('fs').readFileSync('.claude/settings.json','utf8')); console.log('valid JSON')"
   ```
+  Then, in Claude Code, run `/status`. It must load without a **Settings Error**. If it shows one, fix the JSON it names.

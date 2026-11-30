@@ -31,10 +31,18 @@ for name in CLAUDE_CODE_USE_BEDROCK AWS_PROFILE AWS_REGION CLAUDE_CONFIG_DIR ANT
   if [ -n "${!name:-}" ]; then info "$name is set"; any=1; else info "$name is not set"; fi
 done
 if [ "$any" -eq 0 ]; then
-  info "No provider configured in this shell. That's normal if you use claude-lab / claude-or (see docs/setup/03-connect-claude.md) or Copilot."
+  info "No provider configured in this shell. That's normal: the Bedrock wizard saves settings in ~/.claude-upgrad, claude-or sets them only while it runs, and Copilot needs none (docs/setup/03-connect-claude.md)."
+fi
+lab_settings="$HOME/.claude-upgrad/settings.json"
+if [ -f "$lab_settings" ]; then
+  if grep -q '"CLAUDE_CODE_USE_BEDROCK"' "$lab_settings" 2>/dev/null; then
+    info "Claude lab settings found (~/.claude-upgrad/settings.json), Bedrock switched on"
+  else
+    info "Claude lab settings found (~/.claude-upgrad/settings.json), but Bedrock isn't set up yet: run claude-lab, then /setup-bedrock"
+  fi
 fi
 if [ -f "$HOME/.aws/credentials" ] && grep -q '^\[upgrad-lab\]' "$HOME/.aws/credentials" 2>/dev/null; then
-  info "AWS profile upgrad-lab exists"
+  info "AWS profile upgrad-lab exists (scripted setup)"
 fi
 
 echo
