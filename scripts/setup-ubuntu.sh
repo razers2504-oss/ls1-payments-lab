@@ -52,4 +52,4 @@ for tool in git curl node npm claude; do
   if have "$tool"; then echo "✓ $tool"; else echo "✗ $tool"; fi
 done
 echo
-echo "Open a NEW terminal (so PATH changes apply), then go to docs/setup/03-connect-claude.md"
+echo "Tools done. (Ran this on its own? Open a NEW terminal so PATH changes apply, then run: bash scripts/bootstrap.sh)"
