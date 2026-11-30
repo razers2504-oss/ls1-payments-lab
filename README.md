@@ -9,10 +9,14 @@
 
 ## Start here
 
-1. [docs/setup/01-open-your-lab.md](docs/setup/01-open-your-lab.md) (then 02 → 04)
+1. [docs/setup/README.md](docs/setup/README.md): start the Ubuntu lab, open a terminal, and **type** this one line:
+   ```bash
+   git clone <repo-url-from-your-instructor> && cd ls1-payments-lab && bash scripts/bootstrap.sh
+   ```
+   Then `source ~/.bashrc`, connect Claude (`claude-or` or `claude-lab`), and run `npm run doctor`.
 2. [LAB.md](LAB.md)
 
-No working assistant? Use [docs/setup/05-no-setup-fallback.md](docs/setup/05-no-setup-fallback.md).
+No working assistant? Use [docs/setup/README.md#no-setup](docs/setup/README.md#no-setup).
 
 | Command | What it does |
 |---|---|
