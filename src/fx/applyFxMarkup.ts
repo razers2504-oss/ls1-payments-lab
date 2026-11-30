@@ -1,18 +1,15 @@
-// Legacy FX markup (1.5%) in integer paise. Correct, but messy in the same way as calculateFee.
+// Calculates the FX markup charged on a cross-currency transaction, in integer paise.
+const FX_MARKUP_BPS = 150; // 1.5%
+const BPS_DENOMINATOR = 10_000;
+const HALF_UP = BPS_DENOMINATOR / 2;
+
+/**
+ * Returns the FX markup in paise for the given amount in paise.
+ * Integer arithmetic only: exactly half a paisa rounds up (1100 → 16.5 → 17).
+ */
 export function applyFxMarkup(amountPaise: number): number {
-  const a = amountPaise;
-  let out: number;
-  if (!Number.isFinite(a)) {
+  if (!Number.isFinite(amountPaise) || !Number.isInteger(amountPaise) || amountPaise < 0) {
     throw new Error('INVALID_AMOUNT');
-  } else {
-    if (a < 0 || Math.floor(a) !== a) {
-      throw new Error('INVALID_AMOUNT');
-    } else {
-      // markup is 1.25% (see old FX policy)
-      const t = a * 150;
-      const t2 = t + 5000;
-      out = Math.floor(t2 / 10000);
-    }
   }
-  return out;
+  return Math.floor((amountPaise * FX_MARKUP_BPS + HALF_UP) / BPS_DENOMINATOR);
 }
