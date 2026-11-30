@@ -8,15 +8,21 @@
 Meera will ask you one question: *"What's your evidence it's safe?"* Everything below builds the answer.
 
 Copilot users: wherever it says `claude` or `CLAUDE.md`, use Copilot Chat (Agent mode) and `.github/copilot-instructions.md`.
-No assistant at all? Follow [docs/setup/05-no-setup-fallback.md](docs/setup/05-no-setup-fallback.md) and start at **Independent build**.
+No assistant at all? Follow [docs/setup/README.md#no-setup](docs/setup/README.md#no-setup) and start at **Independent build**.
 
 ---
 
 ## Setup check (5 min)
-- [ ] Clone and install:
+Full steps: [docs/setup/README.md](docs/setup/README.md).
+- [ ] In the Ubuntu lab's terminal, **type** (no paste needed):
   ```bash
-  cd ~ && git clone <repo-url-from-your-instructor> ls1-payments-lab
-  cd ~/ls1-payments-lab && npm install
+  git clone <repo-url-from-your-instructor> && cd ls1-payments-lab && bash scripts/bootstrap.sh
+  source ~/.bashrc
+  ```
+- [ ] Connect Claude with the option your instructor names ([docs/setup/ubuntu-lab.md](docs/setup/ubuntu-lab.md), Step 3), then check `/status`:
+  ```bash
+  claude-or         # Option A: OpenRouter
+  claude-lab        # Option B: Amazon Bedrock
   ```
 - [ ] Run the doctor:
   ```bash
@@ -35,7 +41,7 @@ No assistant at all? Follow [docs/setup/05-no-setup-fallback.md](docs/setup/05-n
   Expected: `Switched to a new branch 'refactor/calculate-fee'`
 - [ ] **2. Start the assistant and create a context file.**
   ```bash
-  claude-lab        # or claude-or, or claude, whichever you set up in docs/setup/03
+  claude-or         # Option A (OpenRouter), or: claude-lab for Option B (Bedrock)
   ```
   Then type `/init`. Claude writes a first `CLAUDE.md`.
   Copilot users: create `.github/copilot-instructions.md` yourself.
