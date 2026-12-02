@@ -51,6 +51,14 @@ Then `/setup-bedrock` → **3. Access key + secret** → **Access key ID** ← `
 - The wizard doesn't pin a model by default: the first call tried `us.anthropic.claude-opus-5-5`.
 - To use Bedrock, upGrad/Nuvepro would need to grant the lab IAM user `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` for Claude Sonnet in us-east-1. Until then this is reference only.
 
+## Finding: no EC2 or Lightsail in the AWS lab either (tested 2 Dec 2026)
+The AWS lab's console login can't use compute services, so a deployment showcase isn't possible with this lab:
+- **EC2:** `not authorized to perform: ec2:DescribeInstances`. The instance list, alarms and health panels all show *Access denied*.
+- **Lightsail:** a 403 page listing access denied to `lightsail:GetInstances`, `GetBundles`, `GetRegions`, `GetBlueprints` and `GetKeyPairs`.
+- Stopping the AWS lab also triggers a **Cleanup** that takes over 15 minutes, during which it can't be started again. Anything created would most likely be wiped.
+
+Nothing was created during these checks.
+
 ## Before learners arrive: check with upGrad
 - [ ] The OpenRouter usage guardrail per learner is enough for a 3-hour studio.
 - [ ] Learners' VMs come with OpenRouter preconfigured the same way. Check one learner VM with `echo $ANTHROPIC_BASE_URL`.
