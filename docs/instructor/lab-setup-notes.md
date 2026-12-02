@@ -42,9 +42,14 @@ On this VM, `claude-lab` (from `docs/setup/aws-lab.md`) quietly uses OpenRouter:
 (unset ANTHROPIC_BASE_URL ANTHROPIC_AUTH_TOKEN ANTHROPIC_API_KEY; claude-lab)
 ```
 Then `/setup-bedrock` → **3. Access key + secret** → **Access key ID** ← `accessId`, **Secret access key** ← `accessKey`, Session token empty → us-east-1 → pin Sonnet.
-- **Not confirmed:** no Bedrock answer was ever seen.
-- The AWS console login from *Generate Login URL* isn't allowed to list models (`bedrock:ListFoundationModels`).
-- Treat this as reference only.
+- **Tested 2 Dec 2026: Bedrock is unavailable for this lab account.** The access keys authenticate, but every model call is refused, for the default Opus and for Sonnet:
+  ```
+  API Error: 403 … user/<lab-user> is not authorized to perform: bedrock:InvokeModelWithResponseStream
+  on resource: …:inference-profile/us.anthropic.claude-sonnet-4-6 because no identity-based policy allows … action
+  ```
+  The AWS console login from *Generate Login URL* is also denied `bedrock:ListFoundationModels`, `bedrock:GetUseCaseForModelAccess` and `bedrock:ListMarketplaceModelEndpoints`.
+- The wizard doesn't pin a model by default: the first call tried `us.anthropic.claude-opus-5-5`.
+- To use Bedrock, upGrad/Nuvepro would need to grant the lab IAM user `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` for Claude Sonnet in us-east-1. Until then this is reference only.
 
 ## Before learners arrive: check with upGrad
 - [ ] The OpenRouter usage guardrail per learner is enough for a 3-hour studio.
