@@ -1,7 +1,7 @@
 <!-- Start here: the one setup path for this class (Ubuntu lab + plain claude on the lab's OpenRouter), how it fits together, and extra notes. -->
 # Lab setup: start here
 
-You work in the **Ubuntu with Claude Comp** lab: an Ubuntu desktop in your browser, with Claude Code already connected to OpenRouter. Lab guide: [ubuntu-lab.md](ubuntu-lab.md) (this class uses its Option A only).
+You work in the **Ubuntu with Claude Comp** lab: an Ubuntu desktop in your browser, with Claude Code already connected to OpenRouter. Lab guide: [ubuntu-lab.md](ubuntu-lab.md).
 
 ## The setup (about 5 minutes)
 
