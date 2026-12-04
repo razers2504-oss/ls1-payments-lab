@@ -1,5 +1,3 @@
-This class uses Option A only (the lab's pre-connected OpenRouter). Skip Option B.
-
 # Lab Guide — Ubuntu with Claude Comp (Nuvepro)
 
 ## What this lab is
@@ -82,51 +80,31 @@ If that doesn't work, use npm instead: `npm install -g @anthropic-ai/claude-code
 
 > **Using GitHub Copilot instead?** Open the project folder in VS Code with the Copilot extension and sign in yourself. You can skip Step 3, but do get the lab repo (Step 4).
 
-## Step 3 · Connect Claude Code
+## Step 3 · Check the Claude connection
 
-Pick **one** option. Your instructor will say which one the class uses.
-
-### Option A · This lab's OpenRouter key
-
-1. **Save the key privately.** On the lab page, copy the OpenRouter **apiKey** (starts with `sk-or-`). In the VM terminal, run the line below, paste the key when it waits, and press Enter. Nothing is shown while you paste.
+This lab's VM already points Claude Code at OpenRouter with the lab's key; you don't set anything up. Check it in the
+VM terminal:
 
 ```bash
-read -rs KEY && printf '%s' "$KEY" > ~/.openrouter_key && chmod 600 ~/.openrouter_key && unset KEY
+echo "$ANTHROPIC_BASE_URL"     # shows https://openrouter.ai/api
 ```
 
-2. **Add a `claude-or` command** that points Claude Code at OpenRouter:
-
-```bash
-cat >> ~/.bashrc <<'EOF'
-claude-or() {
-  ANTHROPIC_BASE_URL="https://openrouter.ai/api" \
-  ANTHROPIC_AUTH_TOKEN="$(cat ~/.openrouter_key)" \
-  ANTHROPIC_API_KEY="" \
-  CLAUDE_CONFIG_DIR="$HOME/.claude-openrouter" \
-  claude "$@"
-}
-EOF
-source ~/.bashrc
-```
-
-`ANTHROPIC_API_KEY` must be explicitly empty, as OpenRouter's Claude Code guide requires.
-
-3. **Check it.** Run `claude-or`, then `/status`. It should show the base URL `https://openrouter.ai/api`. Ask a one-line question to check you get a reply.
-
-### Option B · Amazon Bedrock, with the AWS lab's keys
-
-Follow **Lab Guide — AWS account with Claude**, Step 2, inside this VM's terminal. You'll run `claude-lab` instead of `claude-or`. This matches the course's AWS reference platform.
+If it prints nothing, close the terminal, open a new one, and try again. If it is still empty, tell your instructor.
 
 ## Step 4 · Get the lab repo and check everything
 
 ```bash
-git clone [repo URL]
+git clone https://github.com/vaibhavvashishtha/ls1-payments-lab.git
 cd ls1-payments-lab
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
 npm ci
-npm run doctor
+npm run pin-sonnet     # the lab key only allows Sonnet
+npm run doctor         # ends with ALL GOOD
+claude                 # then /status (base URL https://openrouter.ai/api, a Sonnet model), then /exit
 ```
 
-`npm run doctor` checks every tool and ends with **ALL GOOD — type READY in chat**, or with a numbered list of what to fix. Then start your assistant in the folder with `claude-or` (Option A) or `claude-lab` (Option B).
+`npm run doctor` checks every tool and ends with **ALL GOOD — type READY in chat**, or with a numbered list of what to fix.
 
 ## Step 5 · Save time and stop the lab
 
@@ -144,16 +122,16 @@ npm run doctor
 | Paste doesn't work in the terminal | Try **Ctrl + Shift + V**, or the Guacamole clipboard box (Ctrl + Alt + Shift). See “If paste doesn't work in the VM” in Step 1. |
 | `sudo` asks for a password | Use the VM password from *View password*. If you have no admin rights, skip git and ask your instructor; Node and Claude Code install without admin rights. |
 | `claude: command not found` after installing | Close and reopen the terminal, or run `source ~/.bashrc`. |
-| `/status` doesn't show the OpenRouter URL | Check you started `claude-or`, not plain `claude`, and that `~/.openrouter_key` exists. |
-| An authentication error from OpenRouter | The key may have changed or hit its guardrail. Copy it again from the lab page into `~/.openrouter_key`, or tell your instructor. |
+| `/status` doesn't show the OpenRouter URL | Open a new terminal and check Step 3. If `ANTHROPIC_BASE_URL` is empty, tell your instructor. |
+| An authentication error from OpenRouter | The key may have changed or hit its guardrail. Restart the lab from the Lab Control Panel, or tell your instructor. |
 | `npm run doctor` reports a problem | Follow the numbered fix it prints; each line points to the setup guide in the repo's `docs/setup/`. |
 
 **Checklist before the session**
 
 - [ ] Lab started and web desktop open
 - [ ] git, Node 22 and Claude Code installed
-- [ ] Claude Code connected (`claude-or` or `claude-lab`) and `/status` checked
+- [ ] Sonnet pinned (`npm run pin-sonnet`) and `/status` checked
 - [ ] Lab repo cloned and `npm run doctor` says ALL GOOD
 - [ ] Lab stopped afterwards
 
-Related: [Lab Guide — AWS account with Claude](aws-lab.md). Sources: [OpenRouter: Claude Code integration](https://openrouter.ai/docs/guides/coding-agents/claude-code-integration), [Claude Code setup](https://code.claude.com/docs/en/overview). Lab details were read from the Nuvepro portal on 30 Nov 2026, before the VM was started; button names and pre-installed tools may differ.
+Sources: [OpenRouter: Claude Code integration](https://openrouter.ai/docs/guides/coding-agents/claude-code-integration), [Claude Code setup](https://code.claude.com/docs/en/overview). Lab details were read from the Nuvepro portal on 30 Nov 2026, before the VM was started; button names and pre-installed tools may differ.
