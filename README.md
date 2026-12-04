@@ -16,7 +16,7 @@
    cd ls1-payments-lab
    git config --global user.name "Your Name"
    git config --global user.email "you@example.com"
-   npm install
+   npm ci
    npm run pin-sonnet     # the lab key only allows Sonnet
    npm run doctor         # ends with ALL GOOD
    claude                 # then /status (base URL https://openrouter.ai/api, a Sonnet model), then /exit
