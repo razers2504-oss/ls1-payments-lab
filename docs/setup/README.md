@@ -13,7 +13,7 @@ You work in the **Ubuntu with Claude Comp** lab: an Ubuntu desktop in your brows
    cd ls1-payments-lab
    git config --global user.name "Your Name"
    git config --global user.email "you@example.com"
-   npm install
+   npm ci
    npm run pin-sonnet     # the lab key only allows Sonnet
    npm run doctor         # ends with ALL GOOD
    claude                 # then /status (base URL https://openrouter.ai/api, a Sonnet model), then /exit
@@ -70,7 +70,7 @@ Setup problems should never cost you the session. Pick one:
   Then follow **LAB.md → Independent build** from step 1 (`git diff main`).
 
 ### GitHub Copilot users
-You still need Node 22 and the project (`npm install`). Wherever the lab says `CLAUDE.md`, write `.github/copilot-instructions.md` instead, and use Copilot Chat in **Agent** mode. Sign in to GitHub yourself, with your own account.
+You still need Node 22 and the project (`npm ci`). Wherever the lab says `CLAUDE.md`, write `.github/copilot-instructions.md` instead, and use Copilot Chat in **Agent** mode. Sign in to GitHub yourself, with your own account.
 
 ### Your own laptop (optional)
 Install Git, Node 22 and Claude Code (`curl -fsSL https://claude.ai/install.sh | bash`, or on Windows `irm https://claude.ai/install.ps1 | iex`), then use the same steps from `git clone` onwards. On your own laptop you log in to Claude normally, so `npm run pin-sonnet` is optional there. On Windows, run the scripts in **Git Bash**.
