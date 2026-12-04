@@ -54,7 +54,7 @@ fi
 echo
 echo "Project"
 if [ ! -d node_modules ]; then
-  bad "node_modules missing" "Run npm install in the project folder (see docs/setup/README.md)"
+  bad "node_modules missing" "Run npm ci in the project folder (see docs/setup/README.md)"
 else
   if npm run check --silent >/tmp/ls1-doctor-check.log 2>&1; then ok "npm run check passes"; else bad "npm run check fails (see /tmp/ls1-doctor-check.log)" "Run npm run check and read the first error (see docs/setup/README.md, More notes)"; fi
   if npm run reconcile --silent >/tmp/ls1-doctor-reconcile.log 2>&1; then ok "npm run reconcile: all rows match"; else bad "npm run reconcile has mismatches (see /tmp/ls1-doctor-reconcile.log)" "On main this should pass. Run git switch main, then npm run reconcile (see docs/setup/README.md, More notes)"; fi
