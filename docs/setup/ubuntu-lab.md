@@ -122,7 +122,7 @@ Follow **Lab Guide — AWS account with Claude**, Step 2, inside this VM's termi
 ```bash
 git clone [repo URL]
 cd ls1-payments-lab
-npm install
+npm ci
 npm run doctor
 ```
 
